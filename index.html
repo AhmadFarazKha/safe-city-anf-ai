@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeCity Agent — Multi-Agency Camera Intelligence (Demo)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#071a33,#0b2f4a 45%,#123524);color:#eef6ff}
+header{padding:20px 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.06);border-bottom:1px solid #ffffff22}
+h1{margin:0;font-size:30px}h1 span{color:#ffd54d}.sub{opacity:.85;margin-top:4px}
+.badge{background:#ffd54d;color:#17202a;padding:7px 12px;border-radius:999px;font-weight:800}
+.tabs{display:flex;gap:10px;padding:16px 26px 0;flex-wrap:wrap}.tab{border:0;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;background:#ffffff22;color:white}.tab.on{background:linear-gradient(90deg,#00c2ff,#00e676);color:#062033}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;padding:18px 26px 26px}@media(max-width:950px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.09);border:1px solid #ffffff24;border-radius:20px;padding:18px;box-shadow:0 18px 45px #0006;margin-bottom:18px}
+.card h2{margin:0 0 14px;font-size:19px}.cams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cam{height:175px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(160deg,#274b73,#102a44 60%,#1d3a2a)}
+.cam:before{content:"";position:absolute;inset:auto -10% 0;height:52%;background:linear-gradient(105deg,transparent 44%,#f5d76e 45% 47%,transparent 48%),linear-gradient(#2b2b2b,#111);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}
+.cam i{position:absolute;width:54px;height:82px;border:3px solid #00e676;border-radius:8px;left:58%;top:32%}
+.cam i:after{content:"WATCHLIST 94%";position:absolute;top:-24px;left:-8px;background:#00e676;color:#062033;font:800 10px Arial;padding:3px 6px;border-radius:5px;white-space:nowrap}
+.cam b{position:absolute;left:10px;top:10px;background:#000a;padding:5px 8px;border-radius:7px}.cam em{position:absolute;right:10px;top:10px;color:#ff5252;font-style:normal;font-weight:900}
+.cam small{position:absolute;left:10px;bottom:10px;background:#000a;padding:5px 8px;border-radius:7px}
+.foggy{filter:blur(1.2px) brightness(1.25) saturate(.55)}
+input[type=range]{width:100%}
+.map{height:340px;border-radius:16px;background:linear-gradient(90deg,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(135deg,#173d2c,#0e2d47);background-size:42px 42px,42px 42px,100% 100%;position:relative;overflow:hidden}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#062033;border:3px solid white;z-index:2}
+.label{position:absolute;background:#000b;padding:5px 8px;border-radius:7px;font-size:12px;z-index:2}
+#drone{position:absolute;font-size:30px;z-index:3;left:60px;top:230px;transition:all 2.4s ease-in-out;filter:drop-shadow(0 4px 6px #000)}
+.alert{padding:13px;border-radius:14px;margin:10px 0;background:#ffffff14;border-left:6px solid #00c2ff}.alert.red{border-color:#ff1744;background:#ff174422}.alert.amber{border-color:#ffb300;background:#ffb30022}.alert.green{border-color:#00e676}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 26px 0}@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:linear-gradient(135deg,#ffffff22,#ffffff0d);border-radius:18px;padding:16px}.kpi b{font-size:28px;display:block}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}th{color:#ffd54d}
+.btn{background:linear-gradient(90deg,#ffd54d,#ff9800);border:0;padding:11px 16px;border-radius:999px;font-weight:900;cursor:pointer;margin:4px 4px 4px 0}
+.btn.blue{background:linear-gradient(90deg,#00c2ff,#00e676);color:#062033}
+.note{margin:0 26px 24px;padding:14px 16px;border-radius:14px;background:#fff3cd;color:#4a3500;font-weight:700}
+.hidden{display:none}.urdu{direction:rtl;text-align:right;font-size:17px}
+</style></head><body>
+<header><div><h1>🛡️ SafeCity Agent <span>+ ANF</span> Surveillance AI</h1>
+<div class="sub">One pole, three jobs, two dashboards, zero blind handover — Traffic • Safety • Authorized Watchlist • Drone Handover • Daily Report</div>
+<div class="urdu">ایک کیمرہ نیٹ ورک — ٹریفک، حفاظت اور منظور شدہ نگرانی</div></div>
+<div class="badge">CONCEPT DEMO • SYNTHETIC DATA</div></header>
+
+<div class="tabs">
+<button class="tab on" onclick="view('police',this)">👮 Punjab Police / Safe City View</button>
+<button class="tab" onclick="view('anf',this)">🎯 ANF Limited Dashboard</button>
+<button class="btn blue" onclick="runSim()">▶ Run Simulation: Gate → Out of Range → Drone</button>
+</div>
+
+<section class="kpis">
+<div class="kpi"><b>128</b><span>Cameras online (demo)</span></div>
+<div class="kpi"><b id="kAlerts">3</b><span>Watchlist alerts today</span></div>
+<div class="kpi"><b>17</b><span>Traffic violations</span></div>
+<div class="kpi"><b>30 km</b><span>Drone handover layer</span></div>
+</section>
+
+<main class="grid"><div>
+<section class="card"><h2>📹 Live Camera Grid — multi-task AI on same cameras</h2><div class="cams">
+<div class="cam"><b>CAM-01 Main Boulevard</b><em>● LIVE</em><i></i><small>Vehicle + plate • speed • wrong-way</small></div>
+<div class="cam foggy" id="fogCam"><b>CAM-02 Fog Zone (thermal)</b><em>● LIVE</em><i></i><small>Person activity in fog — thermal primary</small></div>
+<div class="cam"><b>CAM-03 Colony Gate</b><em>● LIVE</em><small>Entry / exit logging</small></div>
+<div class="cam"><b>CAM-04 Market Road</b><em>● LIVE</em><small>Crowd + traffic flow</small></div></div>
+<p><b>🌫️ Fog / blur enhancement</b> — drag to clear CAM-02 (dehaze + thermal): <span id="fogVal"></span></p>
+<input type="range" min="0" max="100" value="15" oninput="fog(this.value)">
+</section>
+
+<section class="card"><h2>🗺️ Cross-Camera Route + 🚁 Drone Handover (30 km)</h2>
+<div class="map">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 700 340" preserveAspectRatio="none">
+<polyline points="80,260 210,190 360,215 500,110 625,70" fill="none" stroke="#ffd54d" stroke-width="7" stroke-dasharray="14 10" stroke-linecap="round"/>
+<circle cx="80" cy="290" r="46" fill="none" stroke="#00c2ff" stroke-width="2" stroke-dasharray="6 6"/></svg>
+<div id="drone">🚁</div>
+<div class="pin" style="left:65px;top:245px;background:#00e676">1</div><div class="label" style="left:40px;top:282px">06:10 AM Gate • HQ</div>
+<div class="pin" style="left:195px;top:175px;background:#00c2ff">2</div><div class="label" style="left:180px;top:212px">06:24 AM Market</div>
+<div class="pin" style="left:345px;top:200px;background:#ffb300">3</div><div class="label" style="left:330px;top:237px">06:41 AM Stop 4 min</div>
+<div class="pin" style="left:610px;top:55px;background:#ff1744;color:white">!</div>
+<div class="label" style="left:470px;top:92px">OUT OF RANGE → squad alert ×3 + drone launch</div>
+</div>
+<p id="droneStatus"><b>Drone:</b> standby at city HQ. On out-of-range, auto-launch, thermal + zoom follow, live location to ANF dashboard, relay drone on low battery.</p>
+</section>
+
+<section class="card"><h2>🎯 Watchlist (synthetic, approved + expiry)</h2>
+<table><tr><th>ID</th><th>Type</th><th>Label</th><th>Approved by</th><th>Expires</th><th>Threshold</th></tr>
+<tr><td>WL-001</td><td>Vehicle</td><td>Demo vehicle B • DEMO-123</td><td>Police owner</td><td>2027-12-31</td><td>≥ 0.64 else no alert</td></tr></table>
+<p>Match is a lead only — human officer verifies before any action. Expired entries never alert.</p></section>
+</div>
+
+<div>
+<section class="card" id="police"><h2>👮 Police Control Room (owner)</h2>
+<div class="alert green"><b>Full camera ownership</b><br>Move cameras • all areas • traffic control</div>
+<div class="alert"><b>Traffic + safety AI</b><br>Speed, plate, wrong-way, helmet, accident, crowd</div>
+<div class="alert amber"><b>ANF access approval (MoU)</b><br>Only approved targets, areas and time window</div>
+<div class="alert"><b>Immutable audit log</b><br>Every view/download hash-chained with officer + time</div></section>
+
+<section class="card hidden" id="anf"><h2>🎯 ANF Commander Dashboard (limited)</h2>
+<div class="alert red"><b>🚨 OUT OF RANGE — repeated squad alert</b><br>Last seen CAM-02, 06:52 AM PKT, heading north. Alert sent 3× to squad. Drone live feed attached.</div>
+<div class="alert amber"><b>Watchlist match 94%</b><br>Human verification required before action. Non-target faces masked.</div>
+<div class="alert"><b>Limited view only</b><br>Selected cameras, clips, route, drone feed, reports — no camera control, no bulk search.</div></section>
+
+<section class="card"><h2>🔔 Live Alerts</h2><div id="alerts">
+<div class="alert green"><b>06:10 AM</b> Watchlist vehicle entered Colony Gate</div></div></section>
+
+<section class="card"><h2>📄 Daily Report for ANF</h2>
+<table><tr><th>Time</th><th>Place</th><th>Activity</th></tr>
+<tr><td>06:10 AM</td><td>Colony Gate</td><td>Entered</td></tr>
+<tr><td>06:24 AM</td><td>Market Road</td><td>Met vehicle B</td></tr>
+<tr><td>06:41 AM</td><td>Main Boulevard</td><td>Stopped 4 min</td></tr>
+<tr><td>06:52 AM</td><td>Fog Zone Exit</td><td>Out of range → drone</td></tr></table>
+<p>AI-drafted, officer-approved. Route map • photos • clips • pattern summary.</p>
+<button class="btn" onclick="downloadReport()">⬇ Generate Daily Report (.md)</button></section>
+
+<section class="card"><h2>🔐 Cyber Security</h2>
+<p>Private camera network (no direct internet) • encryption • 2FA • role-based access • privacy masking • tamper alert • signed firmware • hash-chained audit • encrypted backup. Honestly: no system is 100% unhackable — layers make attack hard and detection early.</p></section>
+</div></main>
+
+<div class="note">⚠️ Concept demo only — synthetic data, no real person, no police/ANF affiliation, no real camera access. Real deployment requires government approval, written MoU, legal watchlist authority and drone airspace permission. Face/plate match is a lead; human officer verifies before any action.</div>
+
+<script>
+function view(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));btn.classList.add('on');
+document.getElementById('police').classList.toggle('hidden',id!=='police');
+document.getElementById('anf').classList.toggle('hidden',id!=='anf');}
+function fog(v){const c=document.getElementById('fogCam');
+c.style.filter=`blur(${1.2-v/100}px) brightness(${1.25-v/400}) saturate(${.55+v/220})`;
+document.getElementById('fogVal').textContent=v<60?'thermal primary, activity detectable':'visible clear, face/plate evidence';}
+fog(15);
+const steps=[
+ ['amber','06:24 AM Market Road — met vehicle B, plate logged'],
+ ['amber','06:41 AM Main Boulevard — unusual stop, 4 minutes'],
+ ['red','06:52 AM OUT OF RANGE — repeated squad alert ×3, last location + direction sent'],
+ ['red','🚁 Drone auto-launched from city HQ — thermal follow, live location to ANF dashboard']];
+function runSim(){const box=document.getElementById('alerts');let i=0;
+const drone=document.getElementById('drone'),st=document.getElementById('droneStatus');
+const timer=setInterval(()=>{if(i>=steps.length){clearInterval(timer);
+st.innerHTML='<b>Drone:</b> on target, live feed to ANF + squad. Relay drone ready on low battery. Zero blind handover.';
+document.getElementById('kAlerts').textContent='6';return;}
+const d=document.createElement('div');d.className='alert '+steps[i][0];d.innerHTML='<b>'+steps[i][1]+'</b>';
+box.appendChild(d);
+if(i===3){drone.style.left='590px';drone.style.top='30px';
+st.innerHTML='<b>Drone:</b> launched from HQ, flying to last location (30 km layer)…';}
+i++;},1100);}
+function downloadReport(){
+const md=`# Daily Report for ANF — 26 December 2026 (DEMO, synthetic data)\n\n| Time (PKT) | Place | Activity |\n|---|---|---|\n| 06:10 AM | Colony Gate | Entered |\n| 06:24 AM | Market Road | Met vehicle B |\n| 06:41 AM | Main Boulevard | Stopped 4 min |\n| 06:52 AM | Fog Zone Exit | Out of range, squad alert x3, drone launched |\n\nDraft by AI agent — human officer approval required.\nConcept demo only: no agency affiliation, no real person tracked.\n`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));
+a.download='anf-daily-report-demo.md';a.click();}
+</script></body></html>
