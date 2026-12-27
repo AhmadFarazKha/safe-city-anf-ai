@@ -1,0 +1,1 @@
+# No third-party dependencies. Optional later: fastapi, uvicorn, ultralytics, opencv-python

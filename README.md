@@ -40,6 +40,8 @@ python3 -m http.server 8000
 
 Or just open `index.html` in any browser. Click **Run Simulation** for gate → market → stop → out-of-range → drone launch. Drag the fog slider to clear CAM-02. Switch Police / ANF tabs. Generate the daily report.
 
+**Language switcher:** pill selector at the top — **English | اردو | العربية | 中文**. The whole page switches to one language at a time (never mixed), Urdu/Arabic render right-to-left, and the choice is remembered in `localStorage` (`safecity-lang`). All 85 UI strings (headings, cards, alerts, banner, simulation messages) are translated; proper nouns, IDs, times and numbers stay as-is.
+
 Core engine (pure Python, zero dependencies):
 
 ```bash
