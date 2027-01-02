@@ -1,0 +1,43 @@
+{
+ "presentation": [
+  "Step one. The honest boundary. SafeCity AI is a synthetic concept demo. There is no agency affiliation, no real camera, and no real person tracked. I put this banner first, on every screen, so the proof is never confused with a live deployment.",
+  "Step two. One pole, three jobs, two dashboards. Traffic, public safety, and authorized watchlist work run on the same camera network. The dashboard shows the demo numbers at a glance, including the thirty kilometre drone handover layer.",
+  "Step three. Four languages, one page at a time. English, Urdu, Arabic, and Chinese. The whole page switches together, Urdu and Arabic render right to left, and the choice is remembered on the device.",
+  "Step four. The camera grid. Four simulated feeds, each with a different job: boulevard traffic, fog with thermal, colony gate entry, and market crowd flow. These panels are drawn diagrams, not real camera pictures.",
+  "Step five. The watchlist entry. Every entry needs an approver and an expiry date. This synthetic vehicle, demo plate D E M O one two three, expires at the end of twenty twenty seven, and after that it can never alert.",
+  "Step six. Threshold discipline. The match threshold is fixed at zero point six four. A zero point nine four match alerts. A zero point five zero match stays completely silent. Below the threshold, there is no alert at all.",
+  "Step seven. The sighting record. Camera, place, time in Pakistan time, confidence, and activity. The first synthetic sighting is Colony Gate at six ten in the morning, at ninety four percent confidence.",
+  "Step eight. Fog handling. A bispectral head pairs visible and thermal sensors. In fog, thermal becomes primary so activity is still detectable, while the visible camera keeps face and plate evidence when conditions clear.",
+  "Step nine. The cross-camera route. Sightings are sorted by time and joined into legs. Any leg longer than three kilometres is marked as a coverage gap. The system never invents movement it did not see.",
+  "Step ten. Haversine distance maths. One tested function converts coordinates into kilometres. The demo legs measure one point zero eight, one point one one, and one point two one kilometres, with zero coverage gaps.",
+  "Step eleven. Out of range protocol. When the target leaves camera coverage, the squad receives the alert three times with last location and direction, and the drone launch alert follows instantly. Zero blind handover.",
+  "Step twelve. The drone mission. From the synthetic headquarters pin, the target is three point five nine kilometres away. At sixty kilometres per hour, arrival is three point six minutes, well inside the thirty kilometre layer.",
+  "Step thirteen. The relay rule. If the round trip plus a fifteen minute margin exceeds the fifty minute battery, a relay drone takes over before the first must return. In this short demo mission, no relay is needed.",
+  "Step fourteen. Governance. The police owner keeps cameras, approvals, and audit. The limited dashboard sees approved alerts, route, and daily report only. No camera control and no bulk search, enforced by role permissions in code.",
+  "Step fifteen. The audit log. Every view, search, download, and export is recorded with officer, action, and reason, then hash chained with S H A two five six. Tamper with one entry, and verification fails.",
+  "Step sixteen. The daily report. The agent drafts the day in Pakistan time, sightings with confidence and the alerts section, clearly labelled synthetic. A human officer approves before anything is sent.",
+  "Step seventeen. End to end. One synthetic morning: gate at six ten, market at six twenty four, a four minute stop, out of range at six fifty two, and drone handover. The dashboard simulation replays the same story.",
+  "Step eighteen. Measured results and honest limits. Nine of nine tests pass. The match alerts, the route has zero gaps, and drone arrival is three point six minutes. These are demo values from synthetic data, not measured field accuracy."
+ ],
+ "workflow": [
+  "Circuit 01. Honest boundary first. Data flows Synthetic data, then Banner, then No affiliation, then Reviewer.",
+  "Circuit 02. One pole, three jobs, two dashboards. Data flows Camera pole, then Traffic, then Safety, then Watchlist, then Dashboards.",
+  "Circuit 03. Four languages, one page at a time. Data flows Language pill, then setLang(), then applyLang(), then RTL flip, then One language.",
+  "Circuit 04. Camera grid: multi-task AI. Data flows CAM-01, then CAM-02, then CAM-03, then CAM-04, then Grid.",
+  "Circuit 05. Watchlist entry: approved + expiry. Data flows Nominate, then Approve, then Entry WL-001, then Expiry, then Expired.",
+  "Circuit 06. Threshold discipline: below = no alert. Data flows Confidence, then Expiry check, then Threshold 0.64, then Alert, then Silence.",
+  "Circuit 07. Sighting: one honest record. Data flows Detection, then Sighting, then Time PKT, then Confidence, then Stored.",
+  "Circuit 08. Fog: bispectral visible + thermal. Data flows Fog arrives, then Dehaze slider, then Thermal 0.92, then Activity, then Clear air.",
+  "Circuit 09. Cross-camera route with honest gaps. Data flows Sightings, then Sort by time, then Measure legs, then Gap check, then Route.",
+  "Circuit 10. Haversine: real distance maths. Data flows Coordinates, then Radians, then Haversine, then Leg km, then Reuse.",
+  "Circuit 11. Out of range: zero blind handover. Data flows Last sighting, then Red alert, then Squad, then Amber alert, then Coverage.",
+  "Circuit 12. Drone mission: 30 km layer, ETA 3.6 min. Data flows HQ pin, then Distance, then Layer check, then ETA, then Live feed.",
+  "Circuit 13. Relay drone before battery dies. Data flows Battery, then Round trip, then Margin, then Compare, then Relay.",
+  "Circuit 14. Governance: owner vs limited dashboard. Data flows Police owner, then MoU approval, then ANF limited, then can() check, then Denied.",
+  "Circuit 15. Audit log: hash-chained, tamper-evident. Data flows Officer acts, then Record, then SHA-256, then Chain grows, then Verify.",
+  "Circuit 16. Daily report: AI drafts, officer approves. Data flows Sightings, then Alerts, then Draft report, then Officer, then Download.",
+  "Circuit 17. End to end: one synthetic morning. Data flows Gate 06:10, then Market 06:24, then Stop 06:41, then Exit 06:52, then Drone.",
+  "Circuit 18. Measured results + honest limits. Data flows Run tests, then 9 / 9 pass, then Demo numbers, then Limits, then Next.",
+  "Finally, the full system circuit. Synthetic sightings enter the threshold gate, build the route, trigger the out of range protocol and drone plan, pass role based access, write the audit chain, and finish as the officer approved daily report. That is SafeCity AI, honestly labelled, end to end."
+ ]
+}
